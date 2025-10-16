@@ -5,7 +5,17 @@ namespace File_Upload_Test
     {
         public static void Main(string[] args)
         {
+            var MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
             var builder = WebApplication.CreateBuilder(args);
+
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy(name: MyAllowSpecificOrigins,
+                    policy =>
+                    {
+                        policy.WithOrigins("http://localhost").AllowAnyOrigin().AllowAnyMethod();
+                    });
+            });
 
             // Add services to the container.
 
@@ -22,7 +32,7 @@ namespace File_Upload_Test
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
-
+            app.UseCors();
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
